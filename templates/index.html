@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerralam Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<section class="hero">
+  <div class="hero-track">
+    <div class="hero-slide">
+      <img src="{{ url_for('static', filename='images/hero1.png') }}" alt="Emerald Jewellery">
+      <div class="hero-text">
+        <h1>Timeless Elegance</h1>
+        <p>Emerald Jewellery Collection</p>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="{{ url_for('static', filename='images/hero2.png') }}" alt="New Arrivals">
+      <div class="hero-text">
+        <h1>New Arrivals</h1>
+        <p>Elegant Designs</p>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="{{ url_for('static', filename='images/hero3.png') }}" alt="Luxury Collection">
+      <div class="hero-text">
+        <h1>Luxury Collection</h1>
+        <p>Premium Jewellery</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots"></div>
+</section>
+
+<section class="products">
+  <h2>Top Products</h2>
+  <div class="product-grid">
+    
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/img1c.jpg') }}" alt="Earring 1">
+      <h4>Earring 1</h4>
+      <p>₹749</p>
+      <button class="shop" onclick="addToCart(1, 'Earring 1', 749, 'images/img1c.jpg')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/img2c.jpg') }}" alt="Earring 2">
+      <h4>Earring 2</h4>
+      <p>₹749</p>
+      <button class="shop" onclick="addToCart(2, 'Earring 2', 749, 'images/img2c.jpg')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/img3c.jpg') }}" alt="Ring">
+      <h4>Ring</h4>
+      <p>₹749</p>
+      <button class="shop" onclick="addToCart(3, 'Ring', 749, 'images/img3c.jpg')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/gel1.png') }}" alt="Pearl Floral Bracelet">
+      <h4>Pearl Floral Bracelet</h4>
+      <p>₹1299</p>
+      <button class="shop" onclick="addToCart(4, 'Pearl Floral Bracelet', 1299, 'images/gel1.png')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/gel2.png') }}" alt="Pearl Drop Earrings">
+      <h4>Pearl Drop Earrings</h4>
+      <p>₹899</p>
+      <button class="shop" onclick="addToCart(5, 'Pearl Drop Earrings', 899, 'images/gel2.png')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/gel3.png') }}" alt="Antique Pearl Choker">
+      <h4>Antique Pearl Choker</h4>
+      <p>₹3499</p>
+      <button class="shop" onclick="addToCart(6, 'Antique Pearl Choker', 3499, 'images/gel3.png')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/gel4.png') }}" alt="Elegant Ring Set">
+      <h4>Elegant Ring Set</h4>
+      <p>₹699</p>
+      <button class="shop" onclick="addToCart(7, 'Elegant Ring Set', 699, 'images/gel4.png')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/gel5.png') }}" alt="Kundan Pearl Pendant">
+      <h4>Kundan Pearl Pendant</h4>
+      <p>₹1199</p>
+      <button class="shop" onclick="addToCart(8, 'Kundan Pearl Pendant', 1199, 'images/gel5.png')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/gel6.png') }}" alt="Pearl Bangle Set">
+      <h4>Pearl Bangle Set</h4>
+      <p>₹2199</p>
+      <button class="shop" onclick="addToCart(9, 'Pearl Bangle Set', 2199, 'images/gel6.png')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='images/goldbraclet.png') }}" alt="Vintage Gold Bracelet">
+      <h4>Vintage Gold Bracelet</h4>
+      <p>₹4999</p>
+      <button class="shop" onclick="addToCart(10, 'Vintage Gold Bracelet', 4999, 'images/goldbraclet.png')">
+        Add to Cart
+      </button>
+    </div>
+
+  </div>
+</section>
+
+{% include 'footer.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+  const isLoggedIn = {{ 'true' if session.get('user_id') else 'false' }};
+</script>
+
+</body>
+</html>

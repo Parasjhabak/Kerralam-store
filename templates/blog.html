@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palki Store Blog</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<section class="blog-hero">
+<h1>Palki Store Blog</h1>
+<p>Jewellery trends, styling tips, and inspiration</p>
+</section>
+
+<section class="blog-container">
+
+<div class="blog-post">
+<img src="{{ url_for('static', filename='images/blog1.jpg') }}" alt="Jewellery Trends">
+<h2>Top Jewellery Trends of 2025</h2>
+<p>
+Discover the latest jewellery trends that are dominating fashion this year. 
+From temple jewelry to modern minimalist designs, explore styles that can 
+elevate your look for any occasion.
+</p>
+<a href="#">Read More</a>
+</div>
+
+<div class="blog-post">
+<img src="{{ url_for('static', filename='images/blog2.jpg') }}" alt="Jhumka Styling">
+<h2>How to Style Jhumkas with Ethnic Wear</h2>
+<p>
+Jhumkas are timeless and elegant. Learn how to style them with sarees, 
+lehenga, and Indo-western outfits to create a stunning festive look.
+</p>
+<a href="#">Read More</a>
+</div>
+
+<div class="blog-post">
+<img src="{{ url_for('static', filename='images/blog3.jpg') }}" alt="Jewelry Care">
+<h2>How to Take Care of Your Jewellery</h2>
+<p>
+Proper care can keep your jewellery looking brand new for years. 
+Here are simple tips to clean, store, and maintain your favourite pieces.
+</p>
+<a href="#">Read More</a>
+</div>
+
+</section>
+
+{% include 'footer.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+  const isLoggedIn = {{ 'true' if session.get('user_id') else 'false' }};
+</script>
+
+</body>
+</html>

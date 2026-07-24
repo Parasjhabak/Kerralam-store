@@ -1,0 +1,48 @@
+<footer class="footer" id="contact-section" style="padding: 60px 20px; background: #fff5f7; border-top: 1px solid #f0e0e5;">
+  <div class="footer-container" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; text-align: left;">
+    
+    <div>
+      <h3 style="color: #da627d; font-size: 24px; margin-bottom: 16px;">Palki Store</h3>
+      <p style="color: #555; line-height: 1.6; font-size: 14px;">
+        Beautiful handmade jewelry collection. Reach out to us for custom orders, shipping inquiries, or any other questions.
+      </p>
+    </div>
+
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 16px; color: #333;">Send us a Message</h4>
+      <form action="/contact" method="POST" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="text" name="name" placeholder="Your Name" required style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; outline: none;">
+        <input type="email" name="email" placeholder="Your Email" required style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; outline: none;">
+        <textarea name="message" rows="3" placeholder="How can we help you?" required style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; resize: vertical; outline: none;"></textarea>
+        <button type="submit" style="padding: 12px; background: #da627d; color: white; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; transition: background 0.3s;">Send Message</button>
+      </form>
+    </div>
+
+    <div>
+      <h4 style="font-size: 18px; margin-bottom: 16px; color: #333;">Quick Links</h4>
+      <p style="margin-bottom: 8px;"><a href="{{ url_for('bracelets') }}" style="color: #555; text-decoration: none; font-size: 14px;">Shop Bracelets</a></p>
+      <p style="margin-bottom: 8px;"><a href="{{ url_for('jhumkas') }}" style="color: #555; text-decoration: none; font-size: 14px;">Shop Jhumkas</a></p>
+      <p style="margin-bottom: 8px;"><a href="{{ url_for('necklaces') }}" style="color: #555; text-decoration: none; font-size: 14px;">Shop Necklaces</a></p>
+    </div>
+
+  </div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div id="flash-popup" style="position: fixed; top: 20px; right: 20px; background: #da627d; color: white; padding: 15px 25px; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 10000; font-weight: 600; font-family: sans-serif;">
+      {% for category, message in messages %}
+        {{ message }}<br>
+      {% endfor %}
+    </div>
+    <script>
+      setTimeout(function() {
+        var popup = document.getElementById('flash-popup');
+        if (popup) {
+          popup.style.transition = "opacity 0.5s ease";
+          popup.style.opacity = "0";
+          setTimeout(function() { popup.remove(); }, 500);
+        }
+      }, 4000);
+    </script>
+  {% endif %}
+{% endwith %}
+</footer>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palki Store - Jhumkas</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+<!-- JHUMKA SECTION -->
+<section class="jhumka-section">
+
+<h2>Gold Jhumkas</h2>
+<div class="product-grid">
+  <img src="{{ url_for('static', filename='images/gold1.jpg') }}">
+  <img src="{{ url_for('static', filename='images/gold2.jpg') }}">
+  <img src="{{ url_for('static', filename='images/gold3.jpg') }}">
+</div>
+
+<h2>Temple Jhumkas</h2>
+<div class="product-grid">
+  <img src="{{ url_for('static', filename='images/tamp1.jpg') }}">
+  <img src="{{ url_for('static', filename='images/tamp2.jpg') }}">
+  <img src="{{ url_for('static', filename='images/tamp3.jpg') }}">
+</div>
+
+<h2>Silver Jhumkas</h2>
+<div class="product-grid">
+  <img src="{{ url_for('static', filename='images/sil1.jpg') }}">
+  <img src="{{ url_for('static', filename='images/sil2.jpg') }}">
+  <img src="{{ url_for('static', filename='images/sil3.jpg') }}">
+</div>
+
+</section>
+{% include 'footer.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

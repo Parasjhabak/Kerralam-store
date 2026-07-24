@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2>Search Results for "{{ query }}"</h2>
+
+{% if query == "" %}
+    <p>Please enter a search term.</p>
+
+{% elif not results %}
+    <p>No products found.</p>
+
+{% else %}
+    <div class="product-grid">
+
+{% for item in results %}
+  <div class="product">
+    <img src="{{ url_for('static', filename=item.image) }}" alt="">
+    <h4>{{ item.name }}</h4>
+    <p class="price">₹{{ item.price }}</p>
+    <button class="shop"
+      onclick="addToCart({{ item.id }})">
+      Add to Cart
+    </button>
+  </div>
+{% endfor %}
+
+</div>
+{% endif %}
+
+</body>
+</html>

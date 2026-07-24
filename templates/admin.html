@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palki Store - Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .admin-container { max-width: 1200px; margin: 40px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .admin-title { color: #da627d; margin-bottom: 20px; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 50px; }
+    th, td { padding: 12px; border: 1px solid #ddd; text-align: left; font-size: 14px; vertical-align: top; }
+    th { background: #f8f8f8; color: #333; font-weight: 600; }
+    .badge-pending { background: #ffc107; color: #333; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; display: inline-block; }
+    .msg-box { background: #fdfdfd; border: 1px solid #eee; padding: 15px; border-radius: 6px; margin-bottom: 15px; }
+    .msg-header { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .msg-name { font-weight: 600; color: #333; }
+    .msg-email { color: #da627d; font-size: 13px; }
+    .msg-date { color: #888; font-size: 12px; }
+    .msg-body { font-size: 14px; color: #555; line-height: 1.5; }
+    .delete-btn {
+      background: #e74c3c; color: white; border: none; padding: 6px 12px;
+      border-radius: 4px; font-size: 12px; cursor: pointer; margin-top: 8px;
+    }
+    .delete-btn:hover { background: #c0392b; }
+    .flash-banner {
+      background: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+      padding: 12px 20px; border-radius: 6px; margin-bottom: 20px; font-size: 14px;
+    }
+  </style>
+</head>
+<body style="background: #f7f7f7;">
+
+  <div class="admin-container">
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash-banner">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h1 class="admin-title">Orders Dashboard</h1>
+    
+    {% if orders %}
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer Info</th>
+            <th>Shipping Details</th>
+            <th>Items Ordered</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Date Placed</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td><strong>#{{ order.id }}</strong></td>
+              <td>
+                <strong>{{ order.full_name }}</strong><br>
+                {{ order.email }}<br>
+                {{ order.phone }}
+              </td>
+              <td>
+                {{ order.address }}<br>
+                {{ order.city }}, {{ order.state }}<br>
+                PIN: {{ order.pin }}
+              </td>
+              <td>{{ order.items }}</td>
+              <td><strong style="color: #da627d;">₹{{ order.total_amount }}</strong></td>
+              <td><span class="badge-pending">{{ order.status }}</span></td>
+              <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else '' }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('delete_order', order_id=order.id) }}" onsubmit="return confirm('Delete this order?');">
+                  <button type="submit" class="delete-btn">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="text-align:center; color:#777; padding: 40px 0;">No orders have been placed yet.</p>
+    {% endif %}
+
+    <hr style="border: none; border-top: 2px dashed #eee; margin: 40px 0;">
+
+    <h1 class="admin-title">Customer Messages</h1>
+    
+    {% if messages %}
+      <div style="display: grid; grid-template-columns: 1fr; gap: 15px;">
+        {% for msg in messages %}
+          <div class="msg-box">
+            <div class="msg-header">
+              <div>
+                <span class="msg-name">{{ msg.name }}</span><br>
+                <a href="mailto:{{ msg.email }}" class="msg-email">{{ msg.email }}</a>
+              </div>
+              <div class="msg-date">
+                {{ msg.created_at.strftime('%Y-%m-%d %H:%M') if msg.created_at else '' }}
+              </div>
+            </div>
+            <div class="msg-body">
+              {{ msg.message }}
+            </div>
+            <form method="POST" action="{{ url_for('delete_message', message_id=msg.id) }}" onsubmit="return confirm('Delete this message?');">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="text-align:center; color:#777; padding: 40px 0;">No messages received yet.</p>
+    {% endif %}
+
+  </div>
+
+</body>
+</html>

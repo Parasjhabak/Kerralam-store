@@ -1,0 +1,53 @@
+<div class="sticky-header">
+  <div class="top-ribbon">Free Shipping On Orders Over ₹999</div>
+  <div class="header-wrapper">
+    <header class="header">
+      <div class="logo">
+        <a href="{{ url_for('home') }}" style="text-decoration:none; color:inherit;">Palki <span>STORE</span></a>
+      </div>
+      <div class="search-box">
+        <form action="/search" method="GET" style="display:flex; width:100%; align-items:center; border:none; background:transparent;">
+          <input type="text" name="q" placeholder='Search "Pendants"' style="border:none; outline:none; background:transparent; width:100%;">
+          <button type="submit" style="background:none; border:none; cursor:pointer;"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+      <div class="icons">
+        <div class="icon-item">
+          {% if session.get('username') %}
+            <span>
+              <i class="bi bi-person-check"></i>
+              {{ session['username'] }}
+            </span>
+            <a href="/logout" style="margin-left:8px;">Logout</a>
+          {% else %}
+            <a href="/login">
+              <i class="bi bi-person"></i>
+              <span>Login</span>
+            </a>
+          {% endif %}
+        </div>
+        <div class="icon-item"><a href="/wishlist"><i class="bi bi-heart"></i><span>Wishlist</span></a></div>
+        <div class="icon-item"><a href="#contact-section"><i class="bi bi-envelope"></i><span>Contact</span></a></div>
+        <div class="icon-item"><a href="{{ url_for('cart') }}"><i class="bi bi-bag"></i><span>Cart (<span class="cart-count">0</span>)</span></a></div>
+      </div>
+    </header>
+  </div>
+  <nav class="navbar">
+    <ul>
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Product</a></li>
+      <li><a href="{{ url_for('blog') }}">Blog</a></li>
+      <li><a href="#">New In</a></li>
+      <li><a href="#">Trend</a></li>
+      <li class="dropdown">Collections
+        <div class="dropdown-content">
+          <a href="{{ url_for('bracelets') }}">Bracelets</a>
+          <a href="{{ url_for('jhumkas') }}">Jhumkas</a>
+          <a href="{{ url_for('necklaces') }}">Necklaces</a>
+        </div>
+      </li>
+      <li><a href="#">Buy Divyasia</a></li>
+    </ul>
+  </nav>
+</div>

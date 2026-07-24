@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palki Store - Checkout</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .checkout-wrapper {
+      max-width: 1100px; margin: 40px auto; padding: 0 20px;
+      display: grid; grid-template-columns: 1fr 380px; gap: 30px;
+    }
+    @media(max-width: 768px){ .checkout-wrapper { grid-template-columns: 1fr; } }
+
+    .section-title {
+      font-size: 20px; font-weight: 700; margin-bottom: 20px;
+      color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;
+    }
+
+    /* Form */
+    .checkout-form { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 11px 14px; border: 1px solid #ddd;
+      border-radius: 6px; font-size: 14px; box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { outline: none; border-color: #da627d; }
+
+    /* Order summary */
+    .order-summary { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); height: fit-content; }
+    .order-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid #f5f5f5; font-size: 14px;
+    }
+    .order-item-name { color: #333; flex: 1; }
+    .order-item-qty  { color: #888; font-size: 12px; margin: 0 10px; }
+    .order-item-price { font-weight: 600; color: #333; }
+    .order-total {
+      display: flex; justify-content: space-between;
+      margin-top: 16px; font-size: 18px; font-weight: 700; color: #da627d;
+    }
+    .divider { border: none; border-top: 1px solid #eee; margin: 16px 0; }
+
+    .place-order-btn {
+      width: 100%; padding: 14px; background: #da627d; color: white;
+      border: none; border-radius: 6px; font-size: 16px; font-weight: 700;
+      cursor: pointer; margin-top: 20px; transition: background 0.3s;
+    }
+    .place-order-btn:hover { background: #c2546b; }
+
+    /* Success overlay */
+    .success-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 99999;
+      align-items: center; justify-content: center;
+    }
+    .success-box {
+      background: white; padding: 50px 40px; border-radius: 12px;
+      text-align: center; max-width: 400px; width: 90%;
+    }
+    .success-box i { font-size: 56px; color: #4caf50; display: block; margin-bottom: 16px; }
+    .success-box h2 { margin-bottom: 10px; color: #333; }
+    .success-box p  { color: #777; margin-bottom: 24px; }
+    .success-box a  {
+      display: inline-block; padding: 12px 28px;
+      background: #da627d; color: white; border-radius: 6px;
+      text-decoration: none; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<!-- CHECKOUT LAYOUT -->
+<div class="checkout-wrapper">
+
+  <!-- LEFT: FORM -->
+  <div>
+    <div class="checkout-form">
+      <h3 class="section-title">Shipping Information</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="Priya">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="Sharma">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="priya@example.com">
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="+91 9876543210">
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" id="address" placeholder="House No., Street, Area">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" id="city" placeholder="Mumbai">
+        </div>
+        <div class="form-group">
+          <label>PIN Code</label>
+          <input type="text" id="pin" placeholder="400001">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>State</label>
+        <select id="state">
+          <option value="">Select State</option>
+          <option>Maharashtra</option>
+          <option>Delhi</option>
+          <option>Uttar Pradesh</option>
+          <option>Karnataka</option>
+          <option>Tamil Nadu</option>
+          <option>West Bengal</option>
+          <option>Gujarat</option>
+          <option>Rajasthan</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <h3 class="section-title" style="margin-top:30px;">Payment Method</h3>
+
+      <div class="form-group">
+        <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label><br><br>
+        <label><input type="radio" name="payment" value="upi"> UPI / Net Banking</label><br><br>
+        <label><input type="radio" name="payment" value="card"> Credit / Debit Card</label>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div>
+    <div class="order-summary">
+      <h3 class="section-title">Order Summary</h3>
+      <div id="summary-items"></div>
+      <hr class="divider">
+      <div class="order-item">
+        <span class="order-item-name">Subtotal</span>
+        <span class="order-item-price">₹<span id="subtotal">0</span></span>
+      </div>
+      <div class="order-item">
+        <span class="order-item-name">Shipping</span>
+        <span class="order-item-price" id="shipping-text">₹0</span>
+      </div>
+      <div class="order-total">
+        <span>Total</span>
+        <span>₹<span id="grand-total">0</span></span>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay" style="display:flex; display:none;">
+  <div class="success-box">
+    <i class="bi bi-check-circle-fill"></i>
+    <h2>Order Placed!</h2>
+    <p>Thank you for shopping with Palki Store. Your order is confirmed.</p>
+    <a href="{{ url_for('home') }}" onclick="clearCart()">Continue Shopping</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+{% include 'footer.html' %}
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function loadSummary() {
+  const container = document.getElementById("summary-items");
+  let subtotal = 0;
+
+  if (cart.length === 0) {
+    container.innerHTML = "<p style='color:#888; font-size:14px;'>Your cart is empty.</p>";
+    return;
+  }
+
+  cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    subtotal += itemTotal;
+    container.innerHTML += `
+      <div class="order-item">
+        <span class="order-item-name">${item.name}</span>
+        <span class="order-item-qty">x${item.quantity}</span>
+        <span class="order-item-price">₹${itemTotal}</span>
+      </div>`;
+  });
+
+  const shipping = subtotal >= 999 ? 0 : 99;
+  const grand = subtotal + shipping;
+
+  document.getElementById("subtotal").innerText     = subtotal;
+  document.getElementById("shipping-text").innerText = shipping === 0 ? "FREE" : "₹" + shipping;
+  document.getElementById("grand-total").innerText  = grand;
+}
+
+/* ============ ONLY THIS FUNCTION CHANGED ============ */
+function placeOrder() {
+  const first   = document.getElementById("firstName").value.trim();
+  const last    = document.getElementById("lastName").value.trim();
+  const email   = document.getElementById("email").value.trim();
+  const phone   = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const city    = document.getElementById("city").value.trim();
+  const pin     = document.getElementById("pin").value.trim();
+  const state   = document.getElementById("state").value;
+  const paymentEl = document.querySelector('input[name="payment"]:checked');
+  const payment_method = paymentEl ? paymentEl.value : "cod";
+
+  if (!first || !last || !email || !phone || !address || !city || !pin || !state) {
+    alert("Please fill in all shipping details.");
+    return;
+  }
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const btn = document.querySelector(".place-order-btn");
+  btn.disabled = true;
+  btn.innerText = "Placing Order...";
+
+  const formData = new URLSearchParams();
+  formData.append("full_name", first + " " + last);
+  formData.append("email", email);
+  formData.append("phone", phone);
+  formData.append("address", address);
+  formData.append("city", city);
+  formData.append("pin", pin);
+  formData.append("state", state);
+  formData.append("payment_method", payment_method);
+  formData.append("cart_data", JSON.stringify(cart));
+
+  fetch("{{ url_for('checkout') }}", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: formData.toString()
+  })
+    .then(res => {
+      if (res.redirected) {
+        window.location.href = res.url;
+        return null;
+      }
+      if (!res.ok) throw new Error("Order failed");
+      return res.text();
+    })
+    .then(html => {
+      if (html === null) return;
+      document.getElementById("successOverlay").style.display = "flex";
+    })
+    .catch(() => {
+      alert("Something went wrong placing your order. Please try again.");
+      btn.disabled = false;
+      btn.innerText = "Place Order";
+    });
+}
+/* ====================================================== */
+
+function clearCart() {
+  localStorage.removeItem("cart");
+}
+
+loadSummary();
+</script>
+
+</body>
+</html>

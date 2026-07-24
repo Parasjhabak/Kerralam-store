@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palki Store - Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .login-page {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f8f8;
+    }
+    .login-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .login-box h2 { margin-bottom: 24px; font-size: 24px; }
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: #da627d;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .login-box button:hover { background: #c2546b; }
+    .error-msg { color: red; margin-bottom: 12px; font-size: 13px; }
+    .success-msg { color: green; margin-bottom: 12px; font-size: 13px; }
+    .switch-link { font-size: 13px; color: #666; }
+    .switch-link a { color: #da627d; font-weight: bold; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="top-ribbon">Free Shipping On Orders Over ₹999</div>
+
+<div class="header-wrapper">
+  <header class="header">
+    <div class="logo">
+      <a href="{{ url_for('home') }}" style="text-decoration:none; color:inherit;">
+        Palki <span>STORE</span>
+      </a>
+    </div>
+  </header>
+</div>
+
+<div class="login-page">
+  <div class="login-box">
+    <h2>Create Account</h2>
+
+    <!-- Flash Messages for Errors or Success -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <!-- Note: I added "safe" below so the HTML link in your success message renders properly -->
+          <p class="{% if category == 'error' %}error-msg{% else %}success-msg{% endif %}">{{ message | safe }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <input type="text"    name="username" placeholder="Username"        value="{{ form_data.username if form_data else '' }}" required>
+      <input type="email"   name="email"    placeholder="Email Address"   value="{{ form_data.email if form_data else '' }}" required>
+      <input type="password" name="password" placeholder="Password (min 6 chars)" required>
+      <button type="submit">Register</button>
+    </form>
+    <p class="switch-link">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    
+  </div>
+</div>
+
+</body>
+</html>
